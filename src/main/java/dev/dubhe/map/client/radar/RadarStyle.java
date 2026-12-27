@@ -87,6 +87,9 @@ public final class RadarStyle {
             case AMBIENT, MISC -> null;
         };
         int defaultSize = dev.dubhe.map.config.ConfigBounds.clamp(radar.dotSize, 2, 12);
+        if (category == RadarCategory.MISC) {
+            defaultSize = Math.max(2, Math.round(defaultSize * 0.6F));
+        }
         if (override == null) {
             return new ResolvedCategory(radar.displayMode, radar.nameDisplay, radar.dotShape, defaultSize);
         }

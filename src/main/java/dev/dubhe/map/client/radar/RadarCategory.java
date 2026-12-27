@@ -3,8 +3,10 @@ package dev.dubhe.map.client.radar;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.Locale;
@@ -35,14 +37,15 @@ public enum RadarCategory {
         }
         if (entity instanceof LivingEntity living) {
             MobCategory category = living.getType().getCategory();
-            if (category == MobCategory.MONSTER) {
+            if (category == MobCategory.MONSTER || living instanceof Enemy) {
                 return HOSTILE;
             }
             // 极小型环境生物独立分类，可由配置单独过滤。
             if (category == MobCategory.AMBIENT) {
                 return AMBIENT;
             }
-            if (category == MobCategory.CREATURE
+            // 村民、铁傀儡等生物也使用 MISC 生成分类；盔甲架是 LivingEntity，但不是 Mob。
+            if (living instanceof Mob || category == MobCategory.CREATURE
                     || category == MobCategory.WATER_CREATURE
                     || category == MobCategory.WATER_AMBIENT
                     || category == MobCategory.UNDERGROUND_WATER_CREATURE) {
